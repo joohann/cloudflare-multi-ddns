@@ -4,7 +4,7 @@
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/joohann/cloudflare-multi-ddns?label=release" alt="Latest release"></a>
   <a href="../../actions/workflows/validate.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="../../actions/workflows/hassfest.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/hassfest.yml/badge.svg" alt="Hassfest"></a>
-  <img src="https://img.shields.io/badge/Home%20Assistant-2026.4%2B-blue" alt="Home Assistant 2026.4 or later">
+  <img src="https://img.shields.io/badge/Home%20Assistant-2026.8%2B-blue" alt="Home Assistant 2026.8 or later">
   <img src="https://img.shields.io/badge/records-A%20%26%20AAAA-green" alt="A and AAAA records">
 </p>
 
@@ -108,7 +108,7 @@ Open them with the gear on the integration page. With the panel switched on, tha
 | Panel | off | replaces the options dialog with the panel |
 | Panel in sidebar | off | the panel stays reachable from the gear either way |
 
-The panel needs Home Assistant **2026.10 or later**, which is when the frontend started honouring `config_panel_domain`. Everything else works from **2026.4** onwards.
+The panel needs Home Assistant **2026.10 or later**, which is when the frontend started honouring `config_panel_domain`. Everything else works from **2026.8** onwards.
 
 ## Entities
 
