@@ -37,7 +37,7 @@ Unlike the built-in Cloudflare integration, one account here covers **as many zo
 - Optional sidebar entry; the panel can be switched off again from inside itself
 
 **Tells you when it changes**
-- A persistent notification in Home Assistant
+- A persistent notification in Home Assistant, in its own language (English and Dutch included)
 - A `cloudflare_multi_updated` event for your own automations
 - A direct message to any `notify.*` service you select
 
@@ -54,7 +54,7 @@ Unlike the built-in Cloudflare integration, one account here covers **as many zo
   </picture>
 </p>
 
-Addresses, records and history at a glance. The tiles show what the address is now and what it replaced, plus how many zones the records are spread over. Each record carries its own status, with **Edit** to load it back into the form and **Remove** to drop it. Records that Cloudflare proxies are marked in orange, and the TTL is shown as the dashboard reports it.
+Addresses, records and history at a glance. The tiles show what the address is now and what it replaced, plus how many zones the records are spread over. Each record carries its own status, with **Edit** to load it back into the form and **Remove** to drop it, along with its sensor. Records that Cloudflare proxies are marked in orange, and the TTL is shown as the dashboard reports it.
 
 <p align="center">
   <picture>
@@ -155,7 +155,7 @@ trigger:
 
 **Zone not found or not accessible.** The API token cannot see that zone. Check the token's zone scope, and that the zone name matches exactly, without a trailing dot.
 
-**An AAAA record while your provider has no IPv6.** The external IPv6 lookup then fails and the whole check fails with it, so your `A` records are not updated that round either. Remove the `AAAA` record if you do not actually have IPv6.
+**An AAAA record while your provider has no IPv6.** That record shows an error and is left alone; your `A` records are still updated. Remove the `AAAA` record if you do not actually have IPv6.
 
 ## Development
 

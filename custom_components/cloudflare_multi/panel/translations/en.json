@@ -60,5 +60,8 @@
   "proxied": "proxied",
   "proxied_hint": "Cloudflare proxies this record. The integration updates the address behind the proxy and leaves the proxy setting alone.",
   "ttl_auto": "TTL auto",
-  "ttl_seconds": "TTL {seconds}s"
+  "ttl_seconds": "TTL {seconds}s",
+  "notification_title": "{name} updated",
+  "notification_message": "{record} ({type}) was updated to {new_ip}",
+  "notification_message_was": "{record} ({type}) was updated to {new_ip} (was {old_ip})"
 }
