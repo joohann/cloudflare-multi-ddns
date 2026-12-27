@@ -1,7 +1,7 @@
 # Cloudflare Multi Dynamic DNS
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/joohann/cloudflare-multi-ddns?label=release" alt="Latest release"></a>
+  <a href="../../releases/latest"><img src="docs/release-badge.svg" alt="Latest release"></a>
   <a href="../../actions/workflows/validate.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="../../actions/workflows/hassfest.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/hassfest.yml/badge.svg" alt="Hassfest"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.8%2B-blue" alt="Home Assistant 2026.8 or later">
@@ -173,6 +173,12 @@ The tests in the repository root run the integration inside a real Home Assistan
 ```bash
 pip install pytest-homeassistant-custom-component
 pytest tests -o asyncio_mode=auto
+```
+
+The release badge is generated into the repository instead of being fetched from a badge service, so GitHub serves it directly rather than through its image proxy. The release workflow refreshes it; to do it by hand:
+
+```bash
+python3 tools/make_release_badge.py v0.2.2
 ```
 
 `tests/panel-harness.html` runs the panel against a mocked Home Assistant with a stand-in sidebar, and `tests/mockup-macbook.html` puts that harness inside the laptop photo. Serve the integration folder over HTTP and open them; ES modules do not load over `file://`.

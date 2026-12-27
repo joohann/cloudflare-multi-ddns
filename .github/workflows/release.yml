@@ -44,3 +44,22 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: cloudflare_multi.zip
+
+      - name: Update the release badge on main
+        run: |
+          # The badge lives in the repository rather than on shields.io:
+          # GitHub serves a relative image straight from the repo, while an
+          # external one goes through its image proxy, which has answered
+          # 504 for shields often enough to break the badge row.
+          git config user.name "Johann"
+          git config user.email "joohann@icloud.com"
+          git fetch --depth=1 origin main
+          git checkout -B main origin/main
+          python3 tools/make_release_badge.py "${GITHUB_REF_NAME}"
+          if git diff --quiet -- docs/release-badge.svg; then
+            echo "Badge already shows ${GITHUB_REF_NAME}"
+            exit 0
+          fi
+          git add docs/release-badge.svg
+          git commit -m "Update the release badge to ${GITHUB_REF_NAME} [skip ci]"
+          git push origin main
