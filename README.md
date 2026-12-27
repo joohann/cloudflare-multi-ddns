@@ -17,7 +17,7 @@ Unlike the built-in Cloudflare integration, one account here covers **as many zo
 </p>
 
 <p align="right">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=joohann&repository=cloudflare-multi-ddns&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and add this repository to the Marketplace."></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=joohann&repository=cloudflare-multi-ddns&category=integration"><img src="https://img.shields.io/badge/Marketplace-Install%20this%20repository-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Open your Home Assistant instance and add this repository to the Marketplace."></a>
 </p>
 
 > Unofficial. Not affiliated with or endorsed by Cloudflare.
@@ -72,11 +72,12 @@ Every setting lives in one dialog. Notify services are a combobox with search; t
 
 ## Installation
 
-**HACS**
+**Marketplace** (called HACS before Home Assistant 2026.8)
 
-1. HACS, three dots, **Custom repositories**
-2. Add `https://github.com/joohann/cloudflare-multi-ddns` as an **Integration**
-3. Install **Cloudflare Multi Dynamic DNS**, then restart Home Assistant
+1. Use the **Install this repository** button above, or add it by hand:
+2. Open **Marketplace**, three dots, **Custom repositories**
+3. Add `https://github.com/joohann/cloudflare-multi-ddns` as an **Integration**
+4. Install **Cloudflare Multi Dynamic DNS**, then restart Home Assistant
 
 **Manual**
 
