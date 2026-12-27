@@ -166,6 +166,13 @@ cd custom_components/cloudflare_multi/tests && python3 -m unittest discover
 python3 custom_components/cloudflare_multi/tools/i18n_check.py
 ```
 
+The tests in the repository root run the integration inside a real Home Assistant, with only the Cloudflare API faked:
+
+```bash
+pip install pytest-homeassistant-custom-component
+pytest tests -o asyncio_mode=auto
+```
+
 `tests/panel-harness.html` runs the panel against a mocked Home Assistant with a stand-in sidebar, and `tests/mockup-macbook.html` puts that harness inside the laptop photo. Serve the integration folder over HTTP and open them; ES modules do not load over `file://`.
 
 Every user visible name lives in `const.py`. Renaming the integration is a change in that one file, plus the panel's own file name.

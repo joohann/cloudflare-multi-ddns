@@ -53,6 +53,15 @@ _record_key = record_key
 NOTIFY_TITLE = f"{INTEGRATION_NAME} bijgewerkt"
 
 
+def _history_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]:
+    return Store(hass, STORAGE_VERSION, f"{STORAGE_KEY}.{entry_id}")
+
+
+async def async_remove_history(hass: HomeAssistant, entry_id: str) -> None:
+    """Delete the stored history of an account that was removed."""
+    await _history_store(hass, entry_id).async_remove()
+
+
 class CloudflareDnsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Coordinator that checks the external IP and updates Cloudflare records."""
 
@@ -64,6 +73,7 @@ class CloudflareDnsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=entry,
             name=DOMAIN,
             update_interval=timedelta(minutes=minutes),
         )
@@ -74,9 +84,7 @@ class CloudflareDnsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             entry.data[CONF_API_TOKEN],
         )
         # History of external IPs and per-record IPs, kept across restarts.
-        self._store: Store[dict[str, Any]] = Store(
-            hass, STORAGE_VERSION, f"{STORAGE_KEY}.{entry.entry_id}"
-        )
+        self._store = _history_store(hass, entry.entry_id)
         self.ip_history: dict[str, Any] = {}
         self.record_history: dict[str, Any] = {}
 
@@ -164,6 +172,9 @@ class CloudflareDnsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             entry = history_mod.state(self.record_history, key)
             record["previous_ip"] = entry["previous"]
             record["previous_changed_at"] = entry["changed_at"]
+            # Record history is only written on an update, so this keeps the
+            # time of the last one visible after the check that made it.
+            record.setdefault("last_updated", entry["changed_at"])
 
         data: dict[str, Any] = {"ipv4": ipv4, "ipv6": ipv6, "records": results}
         for ip_type in ("ipv4", "ipv6"):
@@ -336,6 +347,11 @@ class CloudflareDnsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     )
                     await self._notify_updated(
                         domain, name, rtype, match.get("content"), desired_ip
+                    )
+                    # What Cloudflare had before is known, so the very first
+                    # update already has a previous address to show.
+                    history_mod.record_change(
+                        self.record_history, key, match.get("content"), now, HISTORY_LENGTH
                     )
                     if history_mod.record_change(
                         self.record_history, key, desired_ip, now, HISTORY_LENGTH

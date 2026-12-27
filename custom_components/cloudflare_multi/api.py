@@ -80,9 +80,9 @@ class CloudflareClient:
                         f"{_error_detail(payload) or text}"
                     )
                 return payload
-        except aiohttp.ClientError as err:
+        except (aiohttp.ClientError, TimeoutError, ValueError) as err:
             raise CloudflareApiError(
-                f"Error contacting Cloudflare API: {err}"
+                f"Error contacting Cloudflare API: {err or type(err).__name__}"
             ) from err
 
     async def async_verify_token(self) -> str:
