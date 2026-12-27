@@ -17,7 +17,8 @@ Unlike the built-in Cloudflare integration, one account here covers **as many zo
 </p>
 
 <p align="right">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=joohann&repository=cloudflare-multi-ddns&category=integration"><img src="https://img.shields.io/badge/Marketplace-Install%20this%20repository-41BDF5?style=for-the-badge&amp;logo=homeassistant&amp;logoColor=white" alt="Open your Home Assistant instance and add this repository to the Marketplace."></a>
+  <strong>Install into Home Assistant</strong><br>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=joohann&amp;repository=cloudflare-multi-ddns&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and add this repository to the Marketplace."></a>
 </p>
 
 > Unofficial. Not affiliated with or endorsed by Cloudflare.
