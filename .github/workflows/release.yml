@@ -45,7 +45,7 @@ jobs:
         with:
           files: cloudflare_multi.zip
 
-      - name: Update the release badge on main
+      - name: Record the released version on main
         run: |
           # The badge lives in the repository rather than on shields.io:
           # GitHub serves a relative image straight from the repo, while an
@@ -59,11 +59,23 @@ jobs:
           git reset --hard HEAD
           git fetch --depth=1 origin main
           git checkout -B main origin/main
+          # main carries the released version too, so manifest.json and the
+          # badge agree and running make_badges.py by hand does not undo it.
+          python3 - "${GITHUB_REF_NAME#v}" <<'PY'
+          import json, sys
+          path = "custom_components/cloudflare_multi/manifest.json"
+          with open(path) as f:
+              data = json.load(f)
+          data["version"] = sys.argv[1]
+          with open(path, "w") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          PY
           python3 tools/make_badges.py "${GITHUB_REF_NAME}"
-          if git diff --quiet -- docs; then
-            echo "Badges already current for ${GITHUB_REF_NAME}"
+          if git diff --quiet -- docs custom_components; then
+            echo "Already current for ${GITHUB_REF_NAME}"
             exit 0
           fi
-          git add docs/*.svg
-          git commit -m "Update the badges for ${GITHUB_REF_NAME} [skip ci]"
+          git add docs/*.svg custom_components/cloudflare_multi/manifest.json
+          git commit -m "Record ${GITHUB_REF_NAME} on main [skip ci]"
           git push origin main
