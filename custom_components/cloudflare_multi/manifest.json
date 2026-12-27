@@ -1,13 +1,19 @@
 {
   "domain": "cloudflare_multi",
   "name": "Cloudflare Multi Dynamic DNS",
-  "codeowners": ["@joohann"],
+  "codeowners": [
+    "@joohann"
+  ],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "websocket_api"],
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/joohann/cloudflare-multi-ddns",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/joohann/cloudflare-multi-ddns/issues",
   "requirements": [],
-  "version": "0.2.2"
+  "version": "0.2.3"
 }
