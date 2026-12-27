@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="20" role="img" aria-label="records: A &amp; AAAA">
+  <title>records: A &amp; AAAA</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r"><rect width="116" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="50" height="20" fill="#555555"/>
+    <rect x="50" width="66" height="20" fill="#67ac09"/>
+    <rect width="116" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11">
+    <text x="25.1" y="15" fill="#010101" fill-opacity=".3" textLength="40.2" lengthAdjust="spacingAndGlyphs">records</text>
+    <text x="25.1" y="14" textLength="40.2" lengthAdjust="spacingAndGlyphs">records</text>
+    <text x="83.1" y="15" fill="#010101" fill-opacity=".3" textLength="55.8" lengthAdjust="spacingAndGlyphs">A &amp; AAAA</text>
+    <text x="83.1" y="14" textLength="55.8" lengthAdjust="spacingAndGlyphs">A &amp; AAAA</text>
+  </g>
+</svg>

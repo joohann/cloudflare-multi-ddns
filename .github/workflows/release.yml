@@ -59,11 +59,11 @@ jobs:
           git reset --hard HEAD
           git fetch --depth=1 origin main
           git checkout -B main origin/main
-          python3 tools/make_release_badge.py "${GITHUB_REF_NAME}"
-          if git diff --quiet -- docs/release-badge.svg; then
-            echo "Badge already shows ${GITHUB_REF_NAME}"
+          python3 tools/make_badges.py "${GITHUB_REF_NAME}"
+          if git diff --quiet -- docs; then
+            echo "Badges already current for ${GITHUB_REF_NAME}"
             exit 0
           fi
-          git add docs/release-badge.svg
-          git commit -m "Update the release badge to ${GITHUB_REF_NAME} [skip ci]"
+          git add docs/*.svg
+          git commit -m "Update the badges for ${GITHUB_REF_NAME} [skip ci]"
           git push origin main

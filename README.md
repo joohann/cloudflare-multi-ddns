@@ -4,8 +4,8 @@
   <a href="../../releases/latest"><img src="docs/release-badge.svg" alt="Latest release"></a>
   <a href="../../actions/workflows/validate.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="../../actions/workflows/hassfest.yml"><img src="https://github.com/joohann/cloudflare-multi-ddns/actions/workflows/hassfest.yml/badge.svg" alt="Hassfest"></a>
-  <img src="https://img.shields.io/badge/Home%20Assistant-2026.8%2B-blue" alt="Home Assistant 2026.8 or later">
-  <img src="https://img.shields.io/badge/records-A%20%26%20AAAA-green" alt="A and AAAA records">
+  <img src="docs/ha-version-badge.svg" alt="Home Assistant 2026.8 or later">
+  <img src="docs/records-badge.svg" alt="A and AAAA records">
 </p>
 
 A Home Assistant custom integration that watches your external IP address and keeps your **Cloudflare** DNS records pointing at it. It authenticates with a scoped API token, checks your address on a schedule, and updates an `A` or `AAAA` record only when the address has actually changed.
@@ -175,10 +175,10 @@ pip install pytest-homeassistant-custom-component
 pytest tests -o asyncio_mode=auto
 ```
 
-The release badge is generated into the repository instead of being fetched from a badge service, so GitHub serves it directly rather than through its image proxy. The release workflow refreshes it; to do it by hand:
+The badges are generated into the repository instead of being fetched from a badge service, so GitHub serves them directly rather than through its image proxy. Their wording is derived from `hacs.json` and `manifest.json`, so it cannot drift. The release workflow refreshes them; to do it by hand:
 
 ```bash
-python3 tools/make_release_badge.py v0.2.2
+python3 tools/make_badges.py
 ```
 
 `tests/panel-harness.html` runs the panel against a mocked Home Assistant with a stand-in sidebar, and `tests/mockup-macbook.html` puts that harness inside the laptop photo. Serve the integration folder over HTTP and open them; ES modules do not load over `file://`.
