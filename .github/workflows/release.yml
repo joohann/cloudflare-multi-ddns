@@ -53,6 +53,10 @@ jobs:
           # 504 for shields often enough to break the badge row.
           git config user.name "Johann"
           git config user.email "joohann@icloud.com"
+          # The version was written into manifest.json above, so the tree is
+          # dirty and switching branches would be refused. The zip is already
+          # built and uploaded, so that edit has served its purpose.
+          git reset --hard HEAD
           git fetch --depth=1 origin main
           git checkout -B main origin/main
           python3 tools/make_release_badge.py "${GITHUB_REF_NAME}"
